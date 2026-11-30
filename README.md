@@ -1,1 +1,103 @@
-# blog_project
+blog_project
+
+Proyecto de blog hecho con Django, con una app llamada posts. Incluye plantillas con herencia (base.html), vistas, rutas con include() y archivos estáticos (CSS).
+
+Trabajo de Coderhouse.
+
+Autor: Patricio D'Auria
+Repositorio: https://github.com/patojdauria-ui/blog_project
+Requisitos
+Python 3 instalado (verificar con python --version)
+Git instalado (verificar con git --version)
+Cómo ejecutar el proyecto
+
+Seguir los pasos en orden, desde una terminal.
+
+1. Clonar el repositorio
+bash
+git clone https://github.com/patojdauria-ui/blog_project.git
+cd blog_project
+2. Crear y activar el entorno virtual
+
+Windows:
+
+bash
+python -m venv .venv
+.venv\Scripts\activate
+
+Mac / Linux:
+
+bash
+python3 -m venv .venv
+source .venv/bin/activate
+
+Cuando está activo, la terminal muestra (.venv) al principio de la línea.
+
+3. Instalar las dependencias
+bash
+pip install -r requirements.txt
+4. Aplicar las migraciones
+bash
+python manage.py migrate
+5. Iniciar el servidor
+bash
+python manage.py runserver
+6. Abrir en el navegador
+
+Entrar a http://127.0.0.1:8000/
+
+Para detener el servidor: Ctrl + C.
+
+Estructura del proyecto
+blog_project/
+├── manage.py
+├── requirements.txt
+├── .gitignore
+├── README.md
+├── blog_project/          # Configuración del proyecto
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+└── posts/                 # App del blog
+    ├── __init__.py
+    ├── admin.py
+    ├── apps.py
+    ├── models.py
+    ├── tests.py
+    ├── urls.py
+    ├── views.py
+    ├── migrations/
+    │   └── __init__.py
+    ├── static/
+    │   └── posts/
+    │       └── css/
+    │           └── estilos.css
+    └── templates/
+        └── posts/
+            ├── base.html
+            ├── inicio.html
+            └── acerca.html
+Páginas
+Página	Ruta	Plantilla
+Inicio	/	posts/templates/posts/inicio.html
+Acerca de	/acerca/	posts/templates/posts/acerca.html
+
+Ambas plantillas heredan de base.html con {% extends %}.
+
+Evidencias por criterio
+
+Cómo verificar cada punto de la consigna:
+
+Criterio	Dónde se cumple	Cómo verificarlo
+Proyecto Django creado (blog_project)	manage.py, carpeta blog_project/	Ejecutar python manage.py check: no debe mostrar errores
+App posts creada y registrada	Carpeta posts/, INSTALLED_APPS en blog_project/settings.py	Abrir settings.py y buscar 'posts' en INSTALLED_APPS
+.gitignore configurado	.gitignore	git status no debe mostrar .venv/, __pycache__/ ni db.sqlite3
+requirements.txt con las dependencias	requirements.txt	pip install -r requirements.txt instala Django sin errores
+README.md con instrucciones de ejecución	Este archivo	Seguir la sección "Cómo ejecutar el proyecto" desde cero
+Repositorio público en GitHub	https://github.com/patojdauria-ui/blog_project	Abrir el enlace sin iniciar sesión
+Templates con herencia	posts/templates/posts/base.html, inicio.html, acerca.html	Las páginas se ven con el mismo encabezado y estructura de base.html
+Vistas con render()	posts/views.py	Las rutas cargan sus páginas en el navegador
+URLs con include()	blog_project/urls.py y posts/urls.py	Navegar a / y a /acerca/
+Archivos estáticos (CSS)	posts/static/posts/css/estilos.css	La página se ve con estilos al correr el servidor
