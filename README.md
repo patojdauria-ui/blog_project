@@ -101,3 +101,14 @@ Templates con herencia	posts/templates/posts/base.html, inicio.html, acerca.html
 Vistas con render()	posts/views.py	Las rutas cargan sus páginas en el navegador
 URLs con include()	blog_project/urls.py y posts/urls.py	Navegar a / y a /acerca/
 Archivos estáticos (CSS)	posts/static/posts/css/estilos.css	La página se ve con estilos al correr el servidor
+
+
+
+## Panel de administración
+
+1. Aplicar migraciones: `python manage.py migrate`
+2. Crear un superusuario: `python manage.py createsuperuser`
+3. Iniciar el servidor: `python manage.py runserver`
+4. Entrar a http://127.0.0.1:8000/admin/ con ese usuario y cargar posts.
+
+Solo se muestran en el sitio (http://127.0.0.1:8000/posts/) los posts con estado **Publicado**.
