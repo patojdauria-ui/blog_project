@@ -1,12 +1,20 @@
 
-{% extends 'posts/base.html' %}
+{% extends "posts/base.html" %}
 
 {% block title %}Inicio{% endblock %}
 
 {% block content %}
-<section>
-    <h2>¡Bienvenido a mi blog!</h2>
-    <p>Este es mi primer sitio web hecho con Django. Acá voy a publicar posts sobre lo que voy aprendiendo.</p>
-    <p>El proyecto crece módulo a módulo: hoy tiene páginas HTML y estilos, y más adelante tendrá base de datos y formularios.</p>
-</section>
+  <h2>Últimos posts</h2>
+
+  {% for post in ultimos_posts %}
+    <article>
+      <h2>{{ post.titulo }}</h2>
+      <p>{{ post.contenido|truncatewords:30 }}</p>
+      <small>Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }}</small>
+    </article>
+  {% empty %}
+    <p>Todavía no hay posts publicados.</p>
+  {% endfor %}
+
+  <p><a href="{% url 'lista_posts' %}">Ver todos los posts</a></p>
 {% endblock %}
