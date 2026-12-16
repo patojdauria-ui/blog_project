@@ -112,3 +112,28 @@ Archivos estáticos (CSS)	posts/static/posts/css/estilos.css	La página se ve co
 4. Entrar a http://127.0.0.1:8000/admin/ con ese usuario y cargar posts.
 
 Solo se muestran en el sitio (http://127.0.0.1:8000/posts/) los posts con estado **Publicado**.
+
+## CRUD de posts con imágenes (Preentrega 10)
+
+### Operaciones disponibles
+
+- Listar: `/posts/`
+- Ver detalle: `/posts/<id>/`
+- Crear: `/posts/crear/`
+- Editar: `/posts/<id>/editar/`
+- Eliminar (con confirmación): `/posts/<id>/eliminar/`
+
+### Manejo de imágenes
+
+- El modelo `Post` tiene un campo `imagen` (`ImageField`, opcional).
+- Dependencia nueva: Pillow, incluida en `requirements.txt`.
+- `settings.py` define `MEDIA_URL` y `MEDIA_ROOT`. Las imágenes se guardan en `media/posts/`.
+- `blog_project/urls.py` sirve los archivos media cuando `DEBUG = True`.
+- El formulario usa `enctype="multipart/form-data"` y las vistas reciben `request.FILES`.
+
+### Cómo probar la carga de imágenes
+
+1. Instalar dependencias con `pip install -r requirements.txt`.
+2. Aplicar migraciones con `python manage.py migrate`.
+3. Iniciar el servidor con `python manage.py runserver`.
+4. Entrar a `/posts/crear/`, completar el formulario, elegir una imagen y guardar.

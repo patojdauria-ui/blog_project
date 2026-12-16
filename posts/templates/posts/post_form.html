@@ -1,0 +1,16 @@
+
+{% extends "posts/base.html" %}
+
+{% block title %}{{ encabezado }}{% endblock %}
+
+{% block content %}
+  <section>
+    <h2>{{ encabezado }}</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Guardar</button>
+      <a href="{% url 'lista_posts' %}">Cancelar</a>
+    </form>
+  </section>
+{% endblock %}

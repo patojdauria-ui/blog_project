@@ -8,11 +8,18 @@
 
   {% for post in posts %}
     <article>
-      <h2>{{ post.titulo }}</h2>
+      <h2><a href="{% url 'detalle_post' post.pk %}">{{ post.titulo }}</a></h2>
+      {% if post.imagen %}
+        <img class="post-img" src="{{ post.imagen.url }}" alt="{{ post.titulo }}">
+      {% endif %}
       <p>{{ post.contenido }}</p>
-      <small>Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }}</small>
+      <small>Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }} · {{ post.get_estado_display }}</small>
+      <p>
+        <a href="{% url 'editar_post' post.pk %}">Editar</a> |
+        <a href="{% url 'eliminar_post' post.pk %}">Eliminar</a>
+      </p>
     </article>
   {% empty %}
-    <p>Todavía no hay posts publicados.</p>
+    <p>Todavía no hay posts.</p>
   {% endfor %}
 {% endblock %}

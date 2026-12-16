@@ -8,7 +8,7 @@
 
   {% for post in ultimos_posts %}
     <article>
-      <h2>{{ post.titulo }}</h2>
+      <h2><a href="{% url 'detalle_post' post.pk %}">{{ post.titulo }}</a></h2>
       <p>{{ post.contenido|truncatewords:30 }}</p>
       <small>Por {{ post.autor }} · {{ post.fecha_creacion|date:"d/m/Y" }}</small>
     </article>
